@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>दिव्यांग सहायता शिविर — पंजीकरण | पांढुर्णा एवं सौंसर</title>
+<meta name="description" content="पांढुर्णा एवं सौंसर में दिव्यांगजनों को निःशुल्क कृत्रिम अंग एवं सहायक उपकरण हेतु विशेष शिविर — ऑनलाइन पंजीकरण।">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* =========================================================================
+   सेटअप: नीचे SCRIPT_URL में अपनी Google Apps Script की Web App URL डालें
+   (SETUP.md में पूरे चरण दिए गए हैं)। बाकी कुछ बदलने की ज़रूरत नहीं।
+   ========================================================================= */
+:root{
+  --bg:#eef2f7; --card:#ffffff; --ink:#0f172a; --muted:#5b6b80; --line:#dde5ef;
+  --brand:#1e3a8a; --brand2:#2b4ec9; --saffron:#ea6a16; --green:#15803d; --green-bg:#e7f6ec;
+  --field:#f7f9fc; --shadow:0 2px 14px rgba(16,34,74,.07); --radius:16px;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0c1322; --card:#141f33; --ink:#e8eef7; --muted:#9bb0c9; --line:#263650;
+  --brand:#5b7cff; --brand2:#6d8bff; --saffron:#ff9b45; --green:#4ade80; --green-bg:#133026;
+  --field:#0f1a2c; --shadow:0 2px 16px rgba(0,0,0,.35);
+}}
+*{box-sizing:border-box}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Noto Sans Devanagari",system-ui,sans-serif;line-height:1.6;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:"Poppins","Noto Sans Devanagari",sans-serif;line-height:1.25;margin:0}
+a{color:var(--brand2)}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+</style>
+</head>
+<body>
+
+<header style="background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;padding:22px 0 18px">
+  <div class="wrap" style="display:flex;align-items:center;gap:14px">
+    <div style="font-size:34px;line-height:1">♿</div>
+    <div style="flex:1;min-width:0">
+      <div style="font-size:12px;letter-spacing:.5px;opacity:.85;font-weight:600">जिला प्रशासन पांढुर्णा (म.प्र.)</div>
+      <h1 style="font-size:20px;color:#fff">दिव्यांग सहायता शिविर — पंजीकरण</h1>
+      <div style="font-size:13px;opacity:.9;margin-top:2px">कृत्रिम अंग एवं सहायक उपकरण • निःशुल्क</div>
+    </div>
+  </div>
+</header>
+
+<nav style="position:sticky;top:0;z-index:30;background:var(--card);border-bottom:1px solid var(--line);box-shadow:var(--shadow)">
+  <div class="wrap" style="display:flex;gap:4px">
+    <button class="tab" data-tab="info">📋 जानकारी</button>
+    <button class="tab" data-tab="register">📝 पंजीकरण</button>
+  </div>
+</nav>
+<style>
+.tab{flex:1;background:none;border:none;border-bottom:3px solid transparent;color:var(--muted);
+  font-family:inherit;font-size:14px;font-weight:600;padding:13px 4px;cursor:pointer}
+.tab.active{color:var(--brand2);border-bottom-color:var(--saffron)}
+.tab:focus-visible{outline:2px solid var(--brand2);outline-offset:-4px;border-radius:6px}
+section.page{display:none;padding:20px 0 60px}
+section.page.active{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.pill{display:inline-block;background:var(--green-bg);color:var(--green);font-weight:700;font-size:12.5px;padding:5px 12px;border-radius:999px}
+.btn{display:inline-block;background:var(--saffron);color:#fff;font-weight:700;font-family:inherit;font-size:15px;
+  text-decoration:none;border:none;border-radius:12px;padding:12px 22px;cursor:pointer}
+.btn:focus-visible{outline:2px solid var(--brand2);outline-offset:2px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}}
+.loc-h{font-weight:800;color:var(--brand2);font-size:17px}
+.loc-p{font-size:14px;margin:4px 0 8px}
+.loc-t{font-size:13px;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:var(--field);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:13.5px;font-weight:500}
+.feat{margin:0;padding-left:20px}.feat li{margin:4px 0}
+.note{background:var(--green-bg);border-color:transparent;font-size:13.5px}
+</style>
+
+<!-- ============ INFO ============ -->
+<section id="info" class="page active">
+  <div class="wrap">
+    <div class="card">
+      <span class="pill">📅 जनवरी के द्वितीय सप्ताह में</span>
+      <h2 style="font-size:22px;margin:10px 0 6px">दिव्यांगजनों को निःशुल्क कृत्रिम अंग एवं सहायक उपकरण</h2>
+      <p style="color:var(--muted);margin:0">भगवान महावीर विकलांग सहायता समिति (<b>जयपुर फुट</b>) के सहयोग से पांढुर्णा एवं सौंसर में विशेष शिविर आयोजित किए जा रहे हैं। पात्र दिव्यांगजन नीचे पंजीकरण करें।</p>
+      <a href="#register" class="btn" style="margin-top:14px">📝 अभी पंजीकरण करें</a>
+    </div>
+
+    <h3 style="margin:22px 0 10px;font-size:16px">📍 शिविर स्थल</h3>
+    <div class="grid2">
+      <div class="card">
+        <div class="loc-h">पांढुर्णा</div>
+        <div class="loc-p">शासकीय विज्ञान महाविद्यालय एवं आई.टी.आई.</div>
+        <div class="loc-t">लक्ष्य: <b>506</b> दिव्यांगजन</div>
+      </div>
+      <div class="card">
+        <div class="loc-h">सौंसर</div>
+        <div class="loc-p">शासकीय प्रधानमंत्री महाविद्यालय</div>
+        <div class="loc-t">लक्ष्य: <b>320</b> दिव्यांगजन</div>
+      </div>
+    </div>
+
+    <h3 style="margin:22px 0 10px;font-size:16px">🦽 शिविर में मिलने वाले उपकरण</h3>
+    <div class="card">
+      <div class="chips">
+        <span>🦾 कृत्रिम हाथ</span><span>🦿 कृत्रिम पैर</span><span>🦻 श्रवण यंत्र</span>
+        <span>🦯 छड़ी</span><span>🛺 ट्राइसाइकिल</span><span>🩼 बैसाखी</span><span>🦽 व्हीलचेयर</span>
+      </div>
+    </div>
+
+    <h3 style="margin:22px 0 10px;font-size:16px">✅ सुविधाएँ</h3>
+    <div class="card">
+      <ul class="feat">
+        <li>पंजीकरण, भोजन एवं आवागमन की समुचित व्यवस्था</li>
+        <li>घर से शिविर स्थल तक लाने एवं वापस पहुँचाने की सुविधा (आवश्यकता अनुसार)</li>
+        <li>सभी उपकरण पात्र दिव्यांगजनों को पूर्णतः निःशुल्क</li>
+      </ul>
+    </div>
+
+    <div class="card note" style="margin-top:16px">
+      <b>ℹ️ सूचना:</b> यह ऑनलाइन पंजीकरण शिविर की तैयारी हेतु है। शिविर की अंतिम तिथि एवं समय की पुष्टि संबंधित जनपद पंचायत / नगर पालिका कार्यालय द्वारा की जाएगी। कृपया शिविर में आधार कार्ड एवं दिव्यांगता प्रमाण पत्र (यदि हो) साथ लाएँ।
+    </div>
+  </div>
+</section>
+
+<!-- ============ REGISTER ============ -->
+<section id="register" class="page">
+  <div class="wrap">
+    <div id="formWrap">
+      <div class="card">
+        <h2 style="font-size:19px;margin-bottom:4px">📝 दिव्यांगजन पंजीकरण फॉर्म</h2>
+        <p style="color:var(--muted);font-size:13.5px;margin:0">तारांकित (<span style="color:#d11">*</span>) जानकारी अनिवार्य है।</p>
+      </div>
+
+      <form id="regForm" novalidate>
+        <div class="card fs">
+          <div class="fs-t">1. व्यक्तिगत जानकारी</div>
+          <label>आवेदक का पूरा नाम <i>*</i><input name="name" required></label>
+          <div class="row">
+            <label>लिंग <i>*</i>
+              <select name="gender" required><option value="">चुनें</option><option>पुरुष</option><option>महिला</option><option>अन्य</option></select>
+            </label>
+            <label>उम्र (वर्ष में) <i>*</i><input name="age" type="number" min="0" max="120" inputmode="numeric" required></label>
+          </div>
+          <div class="row">
+            <label>पिता का नाम <i>*</i><input name="father" required></label>
+            <label>माता का नाम<input name="mother"></label>
+          </div>
+          <label>पति / पत्नी का नाम (यदि विवाहित)<input name="spouse"></label>
+        </div>
+
+        <div class="card fs">
+          <div class="fs-t">2. संपर्क एवं पहचान</div>
+          <div class="row">
+            <label>मोबाइल नंबर <i>*</i><input name="mobile" type="tel" inputmode="numeric" maxlength="10" placeholder="10 अंक" required></label>
+            <label>वैकल्पिक नंबर<input name="mobile2" type="tel" inputmode="numeric" maxlength="10"></label>
+          </div>
+          <label>आधार कार्ड नंबर <i>*</i><input name="aadhaar" inputmode="numeric" maxlength="14" placeholder="12 अंक" required></label>
+          <label>दिव्यांगता प्रमाण पत्र / UDID नंबर (यदि हो)<input name="udid" placeholder="वैकल्पिक"></label>
+        </div>
+
+        <div class="card fs">
+          <div class="fs-t">3. दिव्यांगता की जानकारी</div>
+          <div class="row">
+            <label>दिव्यांगता का प्रकार <i>*</i>
+              <select name="distype" required><option value="">चुनें</option>
+                <option>अस्थि / चलने में अक्षमता</option><option>श्रवण बाधित</option><option>दृष्टि बाधित</option>
+                <option>मानसिक दिव्यांगता</option><option>बहु-दिव्यांगता</option><option>अन्य</option>
+              </select>
+            </label>
+            <label>दिव्यांगता प्रतिशत (%)<input name="dispct" type="number" min="0" max="100" inputmode="numeric" placeholder="वैकल्पिक"></label>
+          </div>
+          <div class="fs-sub">आवश्यक सहायक उपकरण <i>*</i> (एक या अधिक चुनें)</div>
+          <div class="checks" id="deviceChecks">
+            <label class="chk"><input type="checkbox" name="device" value="कृत्रिम हाथ"><span>🦾 कृत्रिम हाथ</span></label>
+            <label class="chk"><input type="checkbox" name="device" value="कृत्रिम पैर"><span>🦿 कृत्रिम पैर</span></label>
+            <label class="chk"><input type="checkbox" name="device" value="श्रवण यंत्र"><span>🦻 श्रवण यंत्र</span></label>
+            <label class="chk"><input type="checkbox" name="device" value="छड़ी"><span>🦯 छड़ी</span></label>
+            <label class="chk"><input type="checkbox" name="device" value="ट्राइसाइकिल"><span>🛺 ट्राइसाइकिल</span></label>
+            <label class="chk"><input type="checkbox" name="device" value="बैसाखी"><span>🩼 बैसाखी</span></label>
+            <label class="chk"><input type="checkbox" name="device" value="व्हीलचेयर"><span>🦽 व्हीलचेयर</span></label>
+            <label class="chk"><input type="checkbox" name="device" value="अन्य"><span>➕ अन्य</span></label>
+          </div>
+        </div>
+
+        <div class="card fs">
+          <div class="fs-t">4. पता एवं शिविर स्थल</div>
+          <div class="fs-sub">आप किस शिविर स्थल पर आना चाहेंगे? <i>*</i></div>
+          <div class="checks loc-pick">
+            <label class="chk"><input type="radio" name="camp" value="पांढुर्णा" required><span>📍 पांढुर्णा</span></label>
+            <label class="chk"><input type="radio" name="camp" value="सौंसर"><span>📍 सौंसर</span></label>
+          </div>
+          <label>पूरा पता <i>*</i><textarea name="address" rows="2" required></textarea></label>
+          <div class="row">
+            <label>ग्राम / मोहल्ला <i>*</i><input name="village" required></label>
+            <label>वार्ड नंबर / पंचायत<input name="ward"></label>
+          </div>
+          <div class="row">
+            <label>तहसील<input name="tehsil"></label>
+            <label>पिन कोड<input name="pincode" inputmode="numeric" maxlength="6"></label>
+          </div>
+          <div class="fs-sub">क्या घर से शिविर तक लाने की व्यवस्था चाहिए? <i>*</i></div>
+          <div class="checks loc-pick">
+            <label class="chk"><input type="radio" name="transport" value="हाँ" required><span>🚐 हाँ</span></label>
+            <label class="chk"><input type="radio" name="transport" value="नहीं"><span>🚶 नहीं</span></label>
+          </div>
+          <label style="margin-top:12px">अतिरिक्त जानकारी / टिप्पणी<textarea name="notes" rows="2" placeholder="वैकल्पिक"></textarea></label>
+        </div>
+
+        <div id="formMsg" class="formMsg" hidden></div>
+        <button type="submit" id="submitBtn" class="btn" style="width:100%;font-size:16px;padding:15px">पंजीकरण जमा करें ✓</button>
+        <p style="font-size:12px;color:var(--muted);text-align:center;margin:12px 4px 0">आपकी जानकारी केवल शिविर प्रयोजन हेतु जिला प्रशासन के पास सुरक्षित रहेगी।</p>
+      </form>
+    </div>
+
+    <div id="successBox" class="card" style="display:none;text-align:center;padding:34px 20px">
+      <div style="font-size:52px">✅</div>
+      <h2 style="font-size:20px;color:var(--green);margin:8px 0">पंजीकरण सफल!</h2>
+      <p style="color:var(--muted);margin:0 0 6px">आपका पंजीकरण दर्ज हो गया है। कृपया यह टोकन संभालकर रखें:</p>
+      <div id="tokenOut" style="font-size:22px;font-weight:800;letter-spacing:1px;color:var(--brand2);background:var(--field);border:1px dashed var(--line);border-radius:12px;padding:12px;margin:8px 0"></div>
+      <p style="font-size:13px;color:var(--muted)">शिविर की तिथि की सूचना आपके मोबाइल नंबर पर दी जा सकती है।</p>
+      <button class="btn" id="againBtn" style="margin-top:8px">➕ नया पंजीकरण</button>
+    </div>
+  </div>
+</section>
+<style>
+.fs{margin-top:14px}
+.fs-t{font-weight:800;color:var(--brand2);font-size:15px;margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid var(--line)}
+.fs-sub{font-weight:600;font-size:13.5px;margin:6px 0 8px}
+form label{display:block;font-size:13.5px;font-weight:600;margin-bottom:12px}
+form label i{color:#d11;font-style:normal}
+input,select,textarea{width:100%;margin-top:5px;background:var(--field);color:var(--ink);border:1px solid var(--line);
+  border-radius:10px;padding:11px 12px;font-family:inherit;font-size:15px;font-weight:400}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brand2);box-shadow:0 0 0 3px rgba(43,78,201,.15)}
+textarea{resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.chk{display:flex;align-items:center;gap:8px;background:var(--field);border:1px solid var(--line);border-radius:10px;
+  padding:10px 12px;margin:0;font-weight:500;cursor:pointer;font-size:14px}
+.chk input{width:auto;margin:0;accent-color:var(--brand2);transform:scale(1.15)}
+.chk span{flex:1}
+.chk:has(input:checked){border-color:var(--brand2);background:rgba(43,78,201,.08)}
+.formMsg{border-radius:10px;padding:12px;font-size:14px;font-weight:600;margin:14px 0}
+.formMsg.err{background:#fde8e8;color:#b42318}
+.formMsg.wait{background:var(--field);color:var(--muted)}
+@media (prefers-color-scheme:dark){.formMsg.err{background:#3a1515;color:#ff9a9a}}
+.invalid{border-color:#d11!important;box-shadow:0 0 0 3px rgba(209,17,17,.12)!important}
+</style>
+
+<footer style="text-align:center;padding:22px 16px 34px;color:var(--muted);font-size:12.5px">
+  © जिला प्रशासन पांढुर्णा (म.प्र.) — दिव्यांगजन सशक्तिकरण
+</footer>
+
+<script>
+/* ======================= सेटअप ======================= */
+/* अपनी Google Apps Script Web App URL यहाँ पेस्ट करें (SETUP.md देखें) */
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw2NMZ3nBQDUwbRB6k_ZeZYfVmEvbw244jqwTjqXY9ch_4bzI3Tz1R4g9gOk2dI8XFhyg/exec";
+/* ===================================================== */
+
+const tabs=[...document.querySelectorAll('.tab')];
+const pages=[...document.querySelectorAll('section.page')];
+function show(name){
+  if(!['info','register'].includes(name)) name='info';
+  tabs.forEach(t=>t.classList.toggle('active',t.dataset.tab===name));
+  pages.forEach(p=>p.classList.toggle('active',p.id===name));
+  window.scrollTo(0,0);
+}
+tabs.forEach(t=>t.addEventListener('click',()=>{location.hash=t.dataset.tab}));
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();location.hash=a.getAttribute('href').slice(1)}));
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1)||'info');
+
+const $=s=>document.querySelector(s);
+const form=$('#regForm'), fmsg=$('#formMsg');
+function setMsg(txt,cls){fmsg.hidden=false;fmsg.className='formMsg '+cls;fmsg.textContent=txt;}
+
+form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  form.querySelectorAll('.invalid').forEach(el=>el.classList.remove('invalid'));
+  const f=new FormData(form);
+  const devices=[...form.querySelectorAll('input[name="device"]:checked')].map(c=>c.value);
+  const need=['name','gender','age','father','mobile','aadhaar','distype','camp','address','village','transport'];
+  if(need.some(k=>!String(f.get(k)||'').trim())){
+    setMsg('कृपया सभी अनिवार्य (*) जानकारी भरें।','err');
+    let first=null;
+    need.forEach(k=>{if(!String(f.get(k)||'').trim()){const el=form.querySelector('[name="'+k+'"]');if(el){el.classList.add('invalid');first=first||el;}}});
+    if(first)first.scrollIntoView({block:'center'}); return;
+  }
+  const mob=String(f.get('mobile')||'').replace(/\D/g,'');
+  const aad=String(f.get('aadhaar')||'').replace(/\D/g,'');
+  if(mob.length!==10){ setMsg('मोबाइल नंबर 10 अंकों का होना चाहिए।','err'); form.mobile.classList.add('invalid'); form.mobile.scrollIntoView({block:'center'}); return; }
+  if(aad.length!==12){ setMsg('आधार नंबर 12 अंकों का होना चाहिए।','err'); form.aadhaar.classList.add('invalid'); form.aadhaar.scrollIntoView({block:'center'}); return; }
+  if(!devices.length){ setMsg('कृपया कम से कम एक आवश्यक उपकरण चुनें।','err'); $('#deviceChecks').scrollIntoView({block:'center'}); return; }
+
+  if(SCRIPT_URL.indexOf('YAHAN_')===0){ setMsg('फॉर्म अभी सेटअप नहीं हुआ (SCRIPT_URL सेट करें)। कृपया प्रशासक से संपर्क करें।','err'); return; }
+
+  const btn=$('#submitBtn'); btn.disabled=true; const old=btn.textContent; btn.textContent='जमा हो रहा है…';
+  setMsg('कृपया प्रतीक्षा करें…','wait');
+
+  const token=(f.get('camp')==='सौंसर'?'SNR':'PDH')+String(Date.now()).slice(-7);
+  const payload={ token, name:f.get('name').trim(), gender:f.get('gender'), age:f.get('age'),
+    father:f.get('father').trim(), mother:(f.get('mother')||'').trim(), spouse:(f.get('spouse')||'').trim(),
+    mobile:mob, mobile2:String(f.get('mobile2')||'').replace(/\D/g,''), aadhaar:aad, udid:(f.get('udid')||'').trim(),
+    distype:f.get('distype'), dispct:f.get('dispct')||'', devices:devices.join(', '),
+    camp:f.get('camp'), address:f.get('address').trim(), village:f.get('village').trim(),
+    ward:(f.get('ward')||'').trim(), tehsil:(f.get('tehsil')||'').trim(), pincode:String(f.get('pincode')||'').replace(/\D/g,''),
+    transport:f.get('transport'), notes:(f.get('notes')||'').trim() };
+
+  try{
+    const res=await fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
+    let ok=true, srvToken=token;
+    try{ const out=await res.json(); ok=out.ok!==false; if(out.token)srvToken=out.token; }catch(_){ /* response अपठनीय हो तो भी POST सफल माना जाता है */ }
+    if(!ok) throw new Error('server');
+    $('#formWrap').style.display='none';
+    $('#successBox').style.display='block';
+    $('#tokenOut').textContent=srvToken;
+    form.reset(); fmsg.hidden=true; window.scrollTo(0,0);
+  }catch(err){
+    setMsg('जमा नहीं हो सका। कृपया इंटरनेट जाँचकर पुनः प्रयास करें।','err');
+  }finally{ btn.disabled=false; btn.textContent=old; }
+});
+$('#againBtn').addEventListener('click',()=>{ $('#successBox').style.display='none'; $('#formWrap').style.display='block'; window.scrollTo(0,0); });
+</script>
+</body>
+</html>
